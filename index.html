@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReloadClan — Business Model Overview</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   THEME — Bold Signal adapted for ReloadClan
+   Dark confident executive tone — consulting presentation
+   ============================================================ */
+:root {
+  --bg-primary:    #0D1117;
+  --bg-card:       #161B22;
+  --bg-card-alt:   #1C2128;
+  --accent:        #00C9A7;       /* teal — RC brand */
+  --accent-dim:    rgba(0,201,167,0.15);
+  --accent-glow:   rgba(0,201,167,0.30);
+  --accent-2:      #F7B731;       /* amber — warnings/opportunities */
+  --accent-3:      #FC5C65;       /* red — threats/weaknesses */
+  --accent-green:  #20BF6B;       /* strengths */
+  --text-primary:  #E6EDF3;
+  --text-secondary:#8B949E;
+  --text-muted:    #484F58;
+  --border:        rgba(255,255,255,0.08);
+
+  --font-display:  'Archivo Black', sans-serif;
+  --font-body:     'Space Grotesk', sans-serif;
+
+  --title-xl:  96px;
+  --title-lg:  72px;
+  --title-md:  52px;
+  --title-sm:  42px;
+  --body-lg:   32px;
+  --body-md:   28px;
+  --body-sm:   24px;
+  --body-xs:   22px;
+
+  --pad: 72px;
+  --gap: 32px;
+  --radius: 16px;
+  --ease: cubic-bezier(0.16,1,0.3,1);
+}
+
+/* ============================================================
+   viewport-base.css — mandatory fixed 16:9 stage
+   ============================================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:#000;}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--bg-primary);}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--bg-primary);}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1;}
+img,video,canvas,svg{max-width:100%;max-height:100%;}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000;}
+@media print{html,body{width:1920px;height:auto;overflow:visible;}.deck-viewport{position:static;overflow:visible;}.deck-stage{position:static;width:auto;height:auto;transform:none !important;}.slide{position:relative;display:block !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;width:1920px;height:1080px;break-after:page;}.deck-controls{display:none !important;}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.2ms !important;}}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.slide.visible .reveal { opacity: 1; transform: translateY(0); }
+.reveal:nth-child(1){ transition-delay: 0.05s; }
+.reveal:nth-child(2){ transition-delay: 0.15s; }
+.reveal:nth-child(3){ transition-delay: 0.25s; }
+.reveal:nth-child(4){ transition-delay: 0.35s; }
+.reveal:nth-child(5){ transition-delay: 0.45s; }
+.reveal:nth-child(6){ transition-delay: 0.55s; }
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.slide.visible .reveal-left { opacity: 1; transform: translateX(0); }
+
+.fade-in {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.slide.visible .fade-in { opacity: 1; }
+
+/* ============================================================
+   GLOBAL SLIDE CHROME
+   ============================================================ */
+.slide-number {
+  position: absolute;
+  top: 44px; right: 64px;
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+}
+.slide-nav-dots {
+  position: absolute;
+  top: 50px; right: 100px;
+  display: flex; gap: 8px; align-items: center;
+}
+.rc-logo-mark {
+  position: absolute;
+  bottom: 44px; left: var(--pad);
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+}
+
+/* ============================================================
+   SLIDE 1 — COVER
+   ============================================================ */
+.slide-cover {
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+}
+
+.cover-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,201,167,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,201,167,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.cover-bg-circle {
+  position: absolute;
+  right: -200px; top: -200px;
+  width: 900px; height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,201,167,0.08) 0%, transparent 70%);
+}
+.cover-bg-circle-2 {
+  position: absolute;
+  right: 250px; bottom: -300px;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,201,167,0.05) 0%, transparent 70%);
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 var(--pad);
+  max-width: 1100px;
+}
+
+.cover-eyebrow {
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+.cover-title {
+  font-family: var(--font-display);
+  font-size: var(--title-xl);
+  color: var(--text-primary);
+  line-height: 1.0;
+  margin-bottom: 24px;
+}
+.cover-title .highlight {
+  color: var(--accent);
+}
+.cover-subtitle {
+  font-family: var(--font-body);
+  font-size: 34px;
+  font-weight: 300;
+  color: var(--text-secondary);
+  margin-bottom: 60px;
+  line-height: 1.4;
+}
+.cover-divider {
+  width: 80px; height: 4px;
+  background: var(--accent);
+  margin-bottom: 48px;
+  border-radius: 2px;
+}
+.cover-meta {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+.cover-side-tag {
+  position: absolute;
+  right: var(--pad);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-end;
+}
+.model-pill {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  padding: 16px 28px;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  width: 320px;
+}
+.model-pill .status {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.model-pill.active-model { border-left-color: var(--accent); color: var(--text-primary); }
+.model-pill.active-model .status { color: var(--accent); }
+
+/* ============================================================
+   OVERVIEW SLIDE
+   ============================================================ */
+.slide-overview {
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad);
+}
+.slide-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.slide-eyebrow {
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.slide-subtitle {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+  max-width: 900px;
+}
+.three-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 28px;
+  flex: 1;
+}
+.model-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 44px 44px 36px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+.model-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+}
+.model-card.card-1::before { background: var(--accent); }
+.model-card.card-2::before { background: var(--accent-2); }
+.model-card.card-3::before { background: #6E40C9; }
+
+.card-num {
+  font-family: var(--font-display);
+  font-size: 64px;
+  color: var(--text-muted);
+  opacity: 0.3;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.card-title {
+  font-family: var(--font-display);
+  font-size: 34px;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+.card-desc {
+  font-family: var(--font-body);
+  font-size: var(--body-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  flex: 1;
+}
+.card-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding: 10px 20px;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.status-green { background: rgba(32,191,107,0.15); color: var(--accent-green); }
+.status-amber { background: rgba(247,183,49,0.15); color: var(--accent-2); }
+.status-purple { background: rgba(110,64,201,0.15); color: #9B6DFF; }
+
+/* ============================================================
+   SECTION DIVIDER SLIDES
+   ============================================================ */
+.slide-section {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.section-left {
+  width: 520px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+.section-left.col-teal  { background: var(--accent); }
+.section-left.col-amber { background: var(--accent-2); }
+.section-left.col-purple{ background: #6E40C9; }
+
+.section-num {
+  font-family: var(--font-display);
+  font-size: 220px;
+  color: rgba(255,255,255,0.15);
+  line-height: 1;
+  position: absolute;
+}
+.section-num-label {
+  font-family: var(--font-display);
+  font-size: 96px;
+  color: rgba(0,0,0,0.6);
+  position: relative;
+  z-index: 2;
+}
+.section-right {
+  flex: 1;
+  padding: 80px 96px;
+}
+.section-tag {
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--title-lg);
+  color: var(--text-primary);
+  line-height: 1.05;
+  margin-bottom: 36px;
+}
+.section-desc {
+  font-family: var(--font-body);
+  font-size: var(--body-lg);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 780px;
+  margin-bottom: 48px;
+}
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   HOW IT WORKS — STEP FLOW
+   ============================================================ */
+.slide-steps {
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad);
+  gap: 0;
+}
+.steps-header { margin-bottom: 44px; }
+.steps-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1;
+}
+.step-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+.step-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 64px;
+  flex-shrink: 0;
+}
+.step-dot {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: #000;
+  flex-shrink: 0;
+  z-index: 1;
+}
+.step-dot.amber { background: var(--accent-2); }
+.step-dot.purple { background: #6E40C9; color: #fff; }
+.step-line {
+  width: 2px;
+  flex: 1;
+  background: var(--border);
+  margin: 2px 0;
+}
+.step-content {
+  flex: 1;
+  padding: 4px 0 20px 28px;
+}
+.step-title {
+  font-family: var(--font-body);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.step-desc {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.step-callout {
+  background: var(--accent-dim);
+  border: 1px solid rgba(0,201,167,0.25);
+  border-radius: 12px;
+  padding: 20px 32px;
+  margin-top: 12px;
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ============================================================
+   WHY CARDS
+   ============================================================ */
+.slide-why {
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad);
+}
+.why-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1;
+}
+.why-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px 44px;
+  display: flex;
+  gap: 36px;
+  align-items: flex-start;
+}
+.why-num {
+  font-family: var(--font-display);
+  font-size: 48px;
+  color: var(--accent);
+  opacity: 0.4;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 60px;
+}
+.why-body {}
+.why-title {
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.why-desc {
+  font-family: var(--font-body);
+  font-size: var(--body-xs);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.why-desc strong { color: var(--text-primary); font-weight: 600; }
+
+/* ============================================================
+   SWOT
+   ============================================================ */
+.slide-swot {
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad);
+}
+.swot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+  flex: 1;
+}
+.swot-quad {
+  border-radius: var(--radius);
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+}
+.swot-quad.s { background: rgba(32,191,107,0.10); border: 1px solid rgba(32,191,107,0.20); }
+.swot-quad.w { background: rgba(252,92,101,0.08); border: 1px solid rgba(252,92,101,0.18); }
+.swot-quad.o { background: rgba(0,201,167,0.08);  border: 1px solid rgba(0,201,167,0.18); }
+.swot-quad.t { background: rgba(247,183,49,0.08); border: 1px solid rgba(247,183,49,0.18); }
+
+.swot-label {
+  font-family: var(--font-body);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+.swot-quad.s .swot-label { color: var(--accent-green); }
+.swot-quad.w .swot-label { color: var(--accent-3); }
+.swot-quad.o .swot-label { color: var(--accent); }
+.swot-quad.t .swot-label { color: var(--accent-2); }
+
+.swot-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.swot-item {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  padding-left: 20px;
+  position: relative;
+}
+.swot-item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 8px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+.swot-quad.s .swot-item::before { background: var(--accent-green); }
+.swot-quad.w .swot-item::before { background: var(--accent-3); }
+.swot-quad.o .swot-item::before { background: var(--accent); }
+.swot-quad.t .swot-item::before { background: var(--accent-2); }
+
+.swot-bottom-line {
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* ============================================================
+   COMPARISON TABLE
+   ============================================================ */
+.slide-compare {
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad);
+}
+.compare-table {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.compare-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.compare-col-head {
+  padding: 24px 40px;
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.compare-col-head.old  { background: var(--bg-card-alt); color: var(--text-muted); }
+.compare-col-head.new  { background: var(--accent); color: #000; }
+.compare-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--border);
+}
+.compare-row:nth-child(even) { background: rgba(255,255,255,0.02); }
+.compare-cell {
+  padding: 20px 40px;
+  font-family: var(--font-body);
+  font-size: 23px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  border-right: 1px solid var(--border);
+}
+.compare-cell:last-child { border-right: none; color: var(--text-primary); }
+.compare-insight {
+  margin-top: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 22px 36px;
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   REVENUE / SCENARIO SLIDE
+   ============================================================ */
+.slide-revenue {
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad);
+}
+.revenue-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  flex: 1;
+}
+.scenario-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 44px;
+  display: flex;
+  flex-direction: column;
+}
+.scenario-label {
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.scenario-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+.scenario-item {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-secondary);
+  padding-left: 20px;
+  position: relative;
+  line-height: 1.5;
+}
+.scenario-item::before {
+  content: '▸';
+  position: absolute; left: 0;
+  color: var(--accent);
+}
+.breakdown-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.breakdown-title {
+  padding: 28px 40px 20px;
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+}
+.breakdown-rows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-secondary);
+}
+.breakdown-val {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.breakdown-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 40px;
+  background: var(--accent);
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: #000;
+}
+.revenue-callout {
+  grid-column: 1 / -1;
+  background: var(--accent-dim);
+  border: 1px solid rgba(0,201,167,0.25);
+  border-radius: var(--radius);
+  padding: 22px 36px;
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1.6;
+  align-self: end;
+}
+.outbound-mini {
+  grid-column: 1 / -1;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 36px;
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--text-secondary);
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.outbound-mini strong { color: var(--text-primary); }
+
+/* ============================================================
+   PARTNERS SLIDE
+   ============================================================ */
+.partner-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1;
+}
+.partner-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 44px;
+  display: flex;
+  gap: 36px;
+  align-items: center;
+}
+.partner-icon {
+  width: 68px; height: 68px;
+  border-radius: 16px;
+  background: var(--accent-dim);
+  border: 1px solid rgba(0,201,167,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  flex-shrink: 0;
+}
+.partner-title {
+  font-family: var(--font-body);
+  font-size: var(--body-md);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+.partner-desc {
+  font-family: var(--font-body);
+  font-size: var(--body-xs);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   FINAL SUMMARY SLIDE
+   ============================================================ */
+.slide-summary {
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad);
+}
+.summary-table {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 28px;
+}
+.summary-thead {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr 1.5fr;
+  background: var(--bg-card-alt);
+  border-bottom: 1px solid var(--border);
+}
+.summary-th {
+  padding: 22px 28px;
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.summary-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr 1.5fr;
+  border-top: 1px solid var(--border);
+  align-items: center;
+}
+.summary-row:nth-child(even) { background: rgba(255,255,255,0.02); }
+.summary-td {
+  padding: 22px 28px;
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-secondary);
+}
+.summary-td.model-name {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.summary-td.high { color: var(--accent); font-weight: 600; }
+.summary-td.very-high { color: var(--accent-green); font-weight: 700; }
+.summary-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 19px;
+  font-weight: 600;
+}
+.badge-green  { background: rgba(32,191,107,0.15); color: var(--accent-green); }
+.badge-amber  { background: rgba(247,183,49,0.15);  color: var(--accent-2); }
+.badge-purple { background: rgba(110,64,201,0.15);  color: #9B6DFF; }
+
+.summary-insight {
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+.summary-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+.pillar {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+}
+.pillar-num {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--accent);
+  opacity: 0.5;
+  margin-bottom: 8px;
+}
+.pillar-title {
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+.pillar-desc {
+  font-family: var(--font-body);
+  font-size: 19px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   BULLET POINT LISTS inside cards
+   ============================================================ */
+.bp-list {
+  list-style: none;
+  padding: 0; margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bp-list li {
+  font-family: var(--font-body);
+  font-size: var(--body-xs);
+  color: var(--text-secondary);
+  line-height: 1.5;
+  padding-left: 18px;
+  position: relative;
+}
+.bp-list li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+}
+.why-desc .bp-list li,
+.card-desc .bp-list li,
+.partner-desc .bp-list li {
+  font-size: 24px;
+}
+.why-desc .bp-list,
+.card-desc .bp-list,
+.partner-desc .bp-list {
+  gap: 14px;
+}
+
+/* ============================================================
+   PROGRESS BAR (outside stage)
+   ============================================================ */
+.progress-bar {
+  position: fixed;
+  bottom: 0; left: 0;
+  height: 3px;
+  background: var(--accent);
+  transition: width 0.4s var(--ease);
+  z-index: 2000;
+}
+.slide-counter {
+  position: fixed;
+  bottom: 20px; right: 32px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 2px;
+  z-index: 2000;
+}
+</style>
+</head>
+<body>
+
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 1 — COVER
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-cover active" id="s1">
+  <div class="cover-bg-grid"></div>
+  <div class="cover-bg-circle"></div>
+  <div class="cover-bg-circle-2"></div>
+
+  <div class="cover-content">
+    <div class="cover-eyebrow reveal">Internal Strategy Deck</div>
+    <div class="cover-title reveal">Reload<span class="highlight">Clan</span></div>
+    <div class="cover-subtitle reveal">Business Model Overview</div>
+    <div class="cover-divider reveal"></div>
+    <div class="cover-meta reveal">A Strategic Review of Three Revenue Engines &nbsp;·&nbsp; Confidential</div>
+  </div>
+
+  <div class="cover-side-tag">
+    <div class="model-pill reveal active-model">
+      <div>01 &nbsp;Affiliate</div>
+      <div class="status">✅ Dev Complete</div>
+    </div>
+    <div class="model-pill reveal">
+      <div>02 &nbsp;Reseller Direct Selling</div>
+      <div class="status">🔧 In Progress</div>
+    </div>
+    <div class="model-pill reveal">
+      <div>03 &nbsp;Credit Exchange</div>
+      <div class="status">🔜 Coming Soon</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 2 — OVERVIEW
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-overview" id="s2">
+  <div class="slide-eyebrow reveal">The Big Picture</div>
+  <div class="slide-title reveal">Three Revenue Engines</div>
+  <div class="slide-subtitle reveal">Three distinct models. Each unlocks a different part of the market. Each feeds the next.</div>
+
+  <div class="three-cards">
+    <div class="model-card card-1 reveal">
+      <div class="card-num">01</div>
+      <div class="card-title">Affiliate</div>
+      <div class="card-desc">
+        <ul class="bp-list">
+          <li>User clicks partner listing → redirected to partner site</li>
+          <li>Purchase happens there · <strong>RC earns commission</strong></li>
+          <li><strong>Zero stock · Zero risk · Pure passive income</strong></li>
+        </ul>
+      </div>
+      <div class="card-status status-green">✅ Dev Complete</div>
+    </div>
+    <div class="model-card card-2 reveal">
+      <div class="card-num">02</div>
+      <div class="card-title">Reseller Direct Selling</div>
+      <div class="card-desc">
+        <ul class="bp-list">
+          <li>Resellers buy <strong>RC Credits</strong> → sell top-ups under RC's brand</li>
+          <li><strong>RC earns upfront</strong> — before any end-user sale</li>
+          <li>Best price auto-wins · No price wars for RC to manage</li>
+        </ul>
+      </div>
+      <div class="card-status status-amber">🔧 In Progress</div>
+    </div>
+    <div class="model-card card-3 reveal">
+      <div class="card-num">03</div>
+      <div class="card-title">Credit Exchange</div>
+      <div class="card-desc">
+        <ul class="bp-list">
+          <li>Users convert credits (e.g. Razer Gold) → RC Credits</li>
+          <li>RC earns on <strong>conversion fee + top-up margin</strong></li>
+          <li>RC becomes the <strong>exchange layer</strong> of gaming</li>
+        </ul>
+      </div>
+      <div class="card-status status-purple">🔜 Coming Soon</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 3 — AFFILIATE SECTION DIVIDER
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-section" id="s3">
+  <div class="section-left col-teal">
+    <div class="section-num">01</div>
+    <div class="section-num-label">01</div>
+  </div>
+  <div class="section-right">
+    <div class="section-tag reveal">Model 01</div>
+    <div class="section-title reveal">Affiliate</div>
+    <div class="section-desc reveal">Turn every user who was about to leave — into a revenue event.</div>
+    <div class="section-badge status-green reveal">✅ &nbsp;Development Complete</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 4 — AFFILIATE: HOW IT WORKS
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-steps" id="s4">
+  <div class="steps-header">
+    <div class="slide-eyebrow reveal">Affiliate</div>
+    <div class="slide-title reveal">How It Works</div>
+  </div>
+  <div class="steps-flow">
+    <div class="step-row reveal">
+      <div class="step-connector"><div class="step-dot">1</div><div class="step-line"></div></div>
+      <div class="step-content"><div class="step-title">User Searches on RC</div><div class="step-desc">Sees all available options — ranked <strong>cheapest first</strong></div></div>
+    </div>
+    <div class="step-row reveal">
+      <div class="step-connector"><div class="step-dot">2</div><div class="step-line"></div></div>
+      <div class="step-content"><div class="step-title">Taps a Partner Listing</div><div class="step-desc">Redirected to partner's platform to complete the purchase</div></div>
+    </div>
+    <div class="step-row reveal">
+      <div class="step-connector"><div class="step-dot">3</div><div class="step-line"></div></div>
+      <div class="step-content"><div class="step-title">Partner Handles the Transaction</div><div class="step-desc">RC holds <strong>no stock</strong> · fulfils <strong>nothing</strong></div></div>
+    </div>
+    <div class="step-row reveal">
+      <div class="step-connector"><div class="step-dot">4</div></div>
+      <div class="step-content">
+        <div class="step-title">RC Earns Commission — <strong>Automatically</strong></div>
+        <div class="step-desc">Credited in background · No manual work · No cost</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 5 — AFFILIATE: WHY IT WORKS
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-why" id="s5">
+  <div class="slide-eyebrow reveal">Affiliate</div>
+  <div class="slide-title reveal" style="margin-bottom:32px;">Why It Works For RC</div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-num">01</div>
+      <div class="why-body">
+        <div class="why-title">Monetise user intent that would be wasted</div>
+        <div class="why-desc">
+          <ul class="bp-list">
+            <li><strong>Before:</strong> Bad price → user leaves → RC earns <strong>$0</strong></li>
+            <li><strong>Now:</strong> Bad price → redirect → RC earns <strong>commission</strong></li>
+            <li>Lost visitor = revenue event</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-num">02</div>
+      <div class="why-body">
+        <div class="why-title">One agreement = entire game catalogue</div>
+        <div class="why-desc">
+          <ul class="bp-list">
+            <li>Sign <strong>one deal</strong> → partner's full game library on RC via API</li>
+            <li>Partner adds new game → <strong>auto-appears on RC</strong></li>
+            <li><strong>Zero extra work</strong> on our end</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-num">03</div>
+      <div class="why-body">
+        <div class="why-title">Zero capital at risk</div>
+        <div class="why-desc">
+          <ul class="bp-list">
+            <li><strong>No stock</strong> to buy · <strong>No fulfilment</strong> to manage</li>
+            <li>Revenue = pure commission</li>
+            <li>Earned <strong>before</strong> any cost is incurred</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 6 — AFFILIATE SWOT
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-swot" id="s6">
+  <div class="slide-eyebrow reveal">Affiliate</div>
+  <div class="slide-title reveal" style="margin-bottom:24px;">SWOT Analysis</div>
+  <div class="swot-grid">
+    <div class="swot-quad s reveal">
+      <div class="swot-label">💪 Strengths</div>
+      <div class="swot-items">
+        <div class="swot-item"><strong>Zero capital</strong> at risk — no stock, no cash tied up</div>
+        <div class="swot-item"><strong>One deal = full game catalogue</strong>, auto-synced via API</div>
+        <div class="swot-item">Dev complete — <strong>ready to go live</strong></div>
+      </div>
+    </div>
+    <div class="swot-quad w reveal">
+      <div class="swot-label">⚠️ Weaknesses</div>
+      <div class="swot-items">
+        <div class="swot-item"><strong>No control</strong> over price or UX after redirect</div>
+        <div class="swot-item"><strong>Commission rates set by partner</strong> — not RC</div>
+        <div class="swot-item">User leaves RC to buy — we lose the transaction</div>
+      </div>
+    </div>
+    <div class="swot-quad o reveal">
+      <div class="swot-label">🚀 Opportunities</div>
+      <div class="swot-items">
+        <div class="swot-item">More partners = <strong>bigger catalogue</strong> at zero build cost</div>
+        <div class="swot-item">RC known as cheapest → <strong>partners need us</strong> → RC gains rate leverage at renewal</div>
+        <div class="swot-item">Each partner = future candidate for <strong>deeper integration</strong></div>
+      </div>
+    </div>
+    <div class="swot-quad t reveal">
+      <div class="swot-label">🛡️ Threats</div>
+      <div class="swot-items">
+        <div class="swot-item">Partner can <strong>cut commission</strong> anytime — no floor</div>
+        <div class="swot-item"><strong>One partner goes offline</strong> = revenue disappears</div>
+        <div class="swot-item">Users may bookmark partner site → <strong>bypass RC</strong> on repeat visits</div>
+      </div>
+    </div>
+  </div>
+  <div class="swot-bottom-line reveal"><strong>Bottom line:</strong> Right first move — low risk, builds traffic, lays the foundation for every model that follows.</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 7 — RESELLER SECTION DIVIDER
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-section" id="s7">
+  <div class="section-left col-amber">
+    <div class="section-num">02</div>
+    <div class="section-num-label">02</div>
+  </div>
+  <div class="section-right">
+    <div class="section-tag reveal">Model 02</div>
+    <div class="section-title reveal">Reseller<br>Direct Selling</div>
+    <div class="section-desc reveal">Build the supply engine. Let competitive resellers drive pricing — and growth — automatically.</div>
+    <div class="section-badge status-amber reveal">🔧 &nbsp;In Progress</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 8 — RESELLER: HOW IT WORKS
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-steps" id="s8">
+  <div class="steps-header">
+    <div class="slide-eyebrow reveal">Reseller Direct Selling</div>
+    <div class="slide-title reveal">How It Works</div>
+  </div>
+  <div class="steps-flow">
+    <div class="step-row reveal">
+      <div class="step-connector"><div class="step-dot amber">1</div><div class="step-line"></div></div>
+      <div class="step-content"><div class="step-title">Reseller Buys RC Credits with <strong>Real Cash</strong></div><div class="step-desc">Paid upfront · <strong>RC earns here — before any sale to end user</strong></div></div>
+    </div>
+    <div class="step-row reveal">
+      <div class="step-connector"><div class="step-dot amber">2</div><div class="step-line"></div></div>
+      <div class="step-content"><div class="step-title">Uses RCC to Buy <strong>Game Top-Up Stock</strong></div><div class="step-desc">From RC's supply · at reseller rate</div></div>
+    </div>
+    <div class="step-row reveal">
+      <div class="step-connector"><div class="step-dot amber">3</div><div class="step-line"></div></div>
+      <div class="step-content"><div class="step-title">RC Shows Only the <strong>Cheapest Listing</strong></div><div class="step-desc">One listing per product · <strong>Best price wins automatically</strong></div></div>
+    </div>
+    <div class="step-row reveal">
+      <div class="step-connector"><div class="step-dot amber">4</div><div class="step-line"></div></div>
+      <div class="step-content"><div class="step-title">End User Buys the Top-Up</div><div class="step-desc">Real money or RC Credits · <strong>RC handles all customer service</strong></div></div>
+    </div>
+    <div class="step-row reveal">
+      <div class="step-connector"><div class="step-dot amber">5</div></div>
+      <div class="step-content">
+        <div class="step-title">Reseller Earns → <strong>Cash Out or Reinvest</strong></div>
+        <div class="step-desc">Withdraw profit or restock to grow volume</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 9 — RESELLER: COMPARISON
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-compare" id="s9">
+  <div class="slide-eyebrow reveal">Reseller Direct Selling</div>
+  <div class="slide-title reveal" style="margin-bottom:24px;">This Is Not Your Typical Credit Reselling Model</div>
+  <div class="slide-subtitle reveal" style="margin-bottom:24px;">Most "credit reselling" is a one-man-band operation. RC's model is fundamentally different — and more defensible.</div>
+
+  <div class="compare-table reveal">
+    <div class="compare-header">
+      <div class="compare-col-head old">Simple Credit Reselling</div>
+      <div class="compare-col-head new">ReloadClan Reseller Model</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">Reseller builds own website from scratch</div>
+      <div class="compare-cell">Reseller sells within RC's ready-built platform — no setup needed</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">Reseller acquires own customers and traffic</div>
+      <div class="compare-cell">RC provides the product supply infrastructure; reseller focuses only on stocking</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">Reseller builds their own brand — visible to competitors</div>
+      <div class="compare-cell">Reseller operates under RC's brand — identity hidden, harder to target</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">All customer complaints land on the reseller</div>
+      <div class="compare-cell">RC owns all customer service — reseller's reputation is never on the line</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">Reseller competes in a noisy, crowded market (Shopee, Carousell)</div>
+      <div class="compare-cell">RC surfaces only the single cheapest listing — the best reseller wins automatically</div>
+    </div>
+  </div>
+  <div class="compare-insight reveal">
+    <strong>Key insight:</strong> Resellers aren't buying credits — they're buying RC's <strong>supply, platform, brand &amp; payment infrastructure</strong>. That's what RC sells.
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 10 — WHY RC DOESN'T SELL DIRECT
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-why" id="s10">
+  <div class="slide-eyebrow reveal">Reseller Direct Selling</div>
+  <div class="slide-title reveal" style="margin-bottom:32px;">Why RC Doesn't Compete With Its Own Resellers</div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-num">01</div>
+      <div class="why-body">
+        <div class="why-title">Price competition drives organic user growth</div>
+        <div class="why-desc"><ul class="bp-list">
+          <li>Resellers undercut each other → <strong>users always see best price</strong></li>
+          <li>Great prices = <strong>organic user growth</strong> — no ad spend</li>
+          <li>More users → more value for everyone on RC</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-num">02</div>
+      <div class="why-body">
+        <div class="why-title">Low barrier = more resellers = more RCC demand</div>
+        <div class="why-desc"><ul class="bp-list">
+          <li><strong>No website · No payment setup · No tech needed</strong></li>
+          <li>Buy RCC → stock → list → earn</li>
+          <li>Every new reseller <strong>pays RC upfront</strong> to join</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-num">03</div>
+      <div class="why-body">
+        <div class="why-title">It's a self-reinforcing flywheel</div>
+        <div class="why-desc"><ul class="bp-list">
+          <li>↑ Resellers → ↑ Stock depth → ↑ Better prices → ↑ Users</li>
+          <li>↑ Users → ↑ More resellers want in</li>
+          <li>RC wins at <strong>every stage</strong> — without touching individual transactions</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 11 — RESELLER SWOT
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-swot" id="s11">
+  <div class="slide-eyebrow reveal">Reseller Direct Selling</div>
+  <div class="slide-title reveal" style="margin-bottom:24px;">SWOT Analysis</div>
+  <div class="swot-grid">
+    <div class="swot-quad s reveal">
+      <div class="swot-label">💪 Strengths</div>
+      <div class="swot-items">
+        <div class="swot-item"><strong>RC earns at credit purchase</strong> — before any end-user sale</div>
+        <div class="swot-item">Price wars are between resellers — <strong>RC never discounts</strong></div>
+        <div class="swot-item">RC owns <strong>all customer service</strong> — reseller is invisible to users</div>
+      </div>
+    </div>
+    <div class="swot-quad w reveal">
+      <div class="swot-label">⚠️ Weaknesses</div>
+      <div class="swot-items">
+        <div class="swot-item">Needs <strong>active reseller recruitment</strong> to get started</div>
+        <div class="swot-item">Pricing engine &amp; stock management = <strong>tech complexity</strong></div>
+        <div class="swot-item">RC must resolve <strong>balance &amp; stock disputes</strong> internally</div>
+      </div>
+    </div>
+    <div class="swot-quad o reveal">
+      <div class="swot-label">🚀 Opportunities</div>
+      <div class="swot-items">
+        <div class="swot-item">Top resellers → offer <strong>VIP stock pricing</strong> → loyalty tier</div>
+        <div class="swot-item">Reseller data reveals <strong>top-selling titles</strong> → guides RC's future stocking</div>
+        <div class="swot-item">More resellers = <strong>more leverage</strong> with game publishers on wholesale rates</div>
+      </div>
+    </div>
+    <div class="swot-quad t reveal">
+      <div class="swot-label">🛡️ Threats</div>
+      <div class="swot-items">
+        <div class="swot-item">If <strong>reseller confidence drops</strong> → credit purchases slow → RC revenue dips</div>
+        <div class="swot-item">Platform error hits <strong>all resellers at once</strong> — centralised risk</div>
+        <div class="swot-item">Mass cash-out = <strong>RCC liquidity pressure</strong> for RC</div>
+      </div>
+    </div>
+  </div>
+  <div class="swot-bottom-line reveal"><strong>Bottom line:</strong> RC earns before a single end-user sale. Win or lose for the reseller — <strong>RC has already been paid.</strong></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 12 — CREDIT EXCHANGE SECTION DIVIDER
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-section" id="s12">
+  <div class="section-left col-purple">
+    <div class="section-num">03</div>
+    <div class="section-num-label">03</div>
+  </div>
+  <div class="section-right">
+    <div class="section-tag reveal">Model 03</div>
+    <div class="section-title reveal">Credit<br>Exchange</div>
+    <div class="section-desc reveal">Make every gaming credit spendable everywhere. RC becomes the infrastructure layer of the gaming economy.</div>
+    <div class="section-badge status-purple reveal">🔜 &nbsp;Coming Soon</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 13 — CREDIT EXCHANGE: HOW IT WORKS
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-steps" id="s13">
+  <div class="steps-header">
+    <div class="slide-eyebrow reveal">Credit Exchange</div>
+    <div class="slide-title reveal">How It Works</div>
+  </div>
+  <div class="steps-flow">
+    <div class="step-row reveal">
+      <div class="step-connector"><div class="step-dot purple">1</div><div class="step-line"></div></div>
+      <div class="step-content"><div class="step-title">User Has <strong>Credits Sitting Idle</strong> on Another Platform</div><div class="step-desc">e.g. Razer Gold, Unipin — stuck in one ecosystem, nowhere else to spend</div></div>
+    </div>
+    <div class="step-row reveal">
+      <div class="step-connector"><div class="step-dot purple">2</div><div class="step-line"></div></div>
+      <div class="step-content"><div class="step-title">Converts to <strong>RC Credits</strong></div><div class="step-desc">Set exchange rate · RC charges a <strong>conversion fee</strong> · <strong>RC earns here</strong></div></div>
+    </div>
+    <div class="step-row reveal">
+      <div class="step-connector"><div class="step-dot purple">3</div><div class="step-line"></div></div>
+      <div class="step-content"><div class="step-title">Spends Across the <strong>RC Network</strong></div><div class="step-desc"><strong>Option A:</strong> Buy top-ups on RC &nbsp;·&nbsp; <strong>Option B:</strong> Convert out to another partner</div></div>
+    </div>
+    <div class="step-row reveal">
+      <div class="step-connector"><div class="step-dot purple">4</div></div>
+      <div class="step-content">
+        <div class="step-title">Partner Gets Their Revenue Share</div>
+        <div class="step-desc">Partner receives their <strong>share of the conversion fee</strong> — automatically, passively</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 14 — REVENUE: INBOUND
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-revenue" id="s14">
+  <div class="slide-eyebrow reveal">Credit Exchange</div>
+  <div class="slide-title reveal" style="margin-bottom:28px;">Where RC Makes Money — Inbound Flow</div>
+  <div class="revenue-body">
+    <div class="scenario-box reveal">
+      <div class="scenario-label">Example Scenario</div>
+      <div class="scenario-items">
+        <div class="scenario-item">User holds <strong>20 Razer Gold</strong> (sitting idle in Razer's ecosystem)</div>
+        <div class="scenario-item">Converts → <strong>20 RC Credits</strong> at 1:1 rate</div>
+        <div class="scenario-item">Conversion fee: <strong>$2.00</strong> (10% of value)</div>
+        <div class="scenario-item">Spends RC Credits on a game top-up</div>
+        <div class="scenario-item">RC cost: $18 &nbsp;·&nbsp; Selling price: $20 &nbsp;·&nbsp; Margin: 10%</div>
+      </div>
+    </div>
+    <div class="breakdown-box reveal">
+      <div class="breakdown-title">Revenue Breakdown</div>
+      <div class="breakdown-rows">
+        <div class="breakdown-row"><span>Conversion fee collected</span><span class="breakdown-val">$2.00</span></div>
+        <div class="breakdown-row"><span>RC's share of fee (70%)</span><span class="breakdown-val">$1.40</span></div>
+        <div class="breakdown-row"><span>Partner's share (30%)</span><span class="breakdown-val">$0.60</span></div>
+        <div class="breakdown-row"><span>Top-up margin earned</span><span class="breakdown-val">$2.00</span></div>
+      </div>
+      <div class="breakdown-total"><span>Total RC earns</span><span>$3.40</span></div>
+    </div>
+    <div class="revenue-callout reveal">On a <strong>$20 transaction</strong> — RC earns <strong>$1.40</strong> (fee share) + <strong>$2.00</strong> (top-up margin) = <strong>$3.40 total</strong> · 17% effective yield in a single user session.</div>
+    <div class="outbound-mini reveal">
+      <strong>Outbound Flow</strong>
+      <span>User converts 20 RCC → 20 Unipin &nbsp;·&nbsp; Fee: $2.00 &nbsp;·&nbsp; RC earns: <strong>$1.40</strong> (70% share) &nbsp;·&nbsp; Simpler, still passive. RC earns just for being the bridge.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 15 — WHAT'S IN IT FOR PARTNERS
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-why" id="s15">
+  <div class="slide-eyebrow reveal">Credit Exchange</div>
+  <div class="slide-title reveal" style="margin-bottom:32px;">What's In It For Partners?</div>
+  <div class="partner-cards">
+    <div class="partner-card reveal">
+      <div class="partner-icon">💰</div>
+      <div>
+        <div class="partner-title">Passive Revenue — No Work Required</div>
+        <div class="partner-desc"><ul class="bp-list">
+          <li>Earn 30% of every conversion fee — automatically</li>
+          <li>Credits converted on RC's network → payout credited to partner</li>
+          <li>Zero ongoing effort after initial API integration</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="partner-card reveal">
+      <div class="partner-icon">🌐</div>
+      <div>
+        <div class="partner-title">Their Currency Becomes More Valuable</div>
+        <div class="partner-desc"><ul class="bp-list">
+          <li>Razer Gold today: spendable only within Razer's ecosystem</li>
+          <li>Razer Gold on RC: spendable across all partner platforms</li>
+          <li>More utility = more reason for users to hold and earn their currency</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="partner-card reveal">
+      <div class="partner-icon">⚡</div>
+      <div>
+        <div class="partner-title">Zero Build Cost</div>
+        <div class="partner-desc"><ul class="bp-list">
+          <li>No exchange infrastructure to build or maintain</li>
+          <li>No engineering team · No compliance overhead</li>
+          <li>One API integration → live on the RC network</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 16 — CREDIT EXCHANGE SWOT
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-swot" id="s16">
+  <div class="slide-eyebrow reveal">Credit Exchange</div>
+  <div class="slide-title reveal" style="margin-bottom:24px;">SWOT Analysis</div>
+  <div class="swot-grid">
+    <div class="swot-quad s reveal">
+      <div class="swot-label">💪 Strengths</div>
+      <div class="swot-items">
+        <div class="swot-item">RC is the <strong>central exchange layer</strong> — structurally unique position</div>
+        <div class="swot-item"><strong>Double revenue</strong> per session: conversion fee + top-up margin</div>
+        <div class="swot-item">Partners earn a fee share → they <strong>actively promote RC</strong> too</div>
+      </div>
+    </div>
+    <div class="swot-quad w reveal">
+      <div class="swot-label">⚠️ Weaknesses</div>
+      <div class="swot-items">
+        <div class="swot-item">Partnership deals = <strong>slow to close</strong></div>
+        <div class="swot-item">Conversion rates need careful management — <strong>margin risk</strong></div>
+        <div class="swot-item"><strong>Regulatory risk</strong> — cross-platform currency may attract scrutiny</div>
+      </div>
+    </div>
+    <div class="swot-quad o reveal">
+      <div class="swot-label">🚀 Opportunities</div>
+      <div class="swot-items">
+        <div class="swot-item">Become the <strong>"Wise of gaming credits"</strong> — the go-to exchange in SEA</div>
+        <div class="swot-item">More partners → <strong>deeper liquidity</strong> → better rates → more users</div>
+        <div class="swot-item">Exchange model is <strong>geography-agnostic</strong> — easy to expand internationally</div>
+      </div>
+    </div>
+    <div class="swot-quad t reveal">
+      <div class="swot-label">🛡️ Threats</div>
+      <div class="swot-items">
+        <div class="swot-item"><strong>Big partner builds own exchange</strong> → cuts RC out</div>
+        <div class="swot-item">Multi-platform rate management = <strong>ops complexity at scale</strong></div>
+        <div class="swot-item"><strong>One large partner exits</strong> → weakens network for everyone else</div>
+      </div>
+    </div>
+  </div>
+  <div class="swot-bottom-line reveal"><strong>Bottom line:</strong> Highest ceiling of all three models. RC as the default gaming credit exchange in SEA = <strong>infrastructure — nearly impossible to displace.</strong></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 17 — STRATEGIC SUMMARY
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-summary" id="s17">
+  <div class="slide-eyebrow reveal">Strategic Summary</div>
+  <div class="slide-title reveal" style="margin-bottom:28px;">The ReloadClan Revenue Stack</div>
+
+  <div class="summary-table reveal">
+    <div class="summary-thead">
+      <div class="summary-th">Model</div>
+      <div class="summary-th">Risk</div>
+      <div class="summary-th">Effort</div>
+      <div class="summary-th">Revenue Potential</div>
+      <div class="summary-th">Status</div>
+    </div>
+    <div class="summary-row">
+      <div class="summary-td model-name">Affiliate</div>
+      <div class="summary-td">Low</div>
+      <div class="summary-td">Low</div>
+      <div class="summary-td high">Medium</div>
+      <div class="summary-td"><span class="summary-status-badge badge-green">✅ Dev Complete</span></div>
+    </div>
+    <div class="summary-row">
+      <div class="summary-td model-name">Reseller Direct Selling</div>
+      <div class="summary-td">Medium</div>
+      <div class="summary-td">Medium</div>
+      <div class="summary-td high">High</div>
+      <div class="summary-td"><span class="summary-status-badge badge-amber">🔧 In Progress</span></div>
+    </div>
+    <div class="summary-row">
+      <div class="summary-td model-name">Credit Exchange</div>
+      <div class="summary-td">Medium–High</div>
+      <div class="summary-td">High</div>
+      <div class="summary-td very-high">Very High</div>
+      <div class="summary-td"><span class="summary-status-badge badge-purple">🔜 Planned</span></div>
+    </div>
+  </div>
+
+  <div class="summary-insight reveal">Each model feeds the next — <strong>one compounding strategy, not three separate bets.</strong></div>
+  <div class="summary-pillars">
+    <div class="pillar reveal">
+      <div class="pillar-num">01</div>
+      <div class="pillar-title">Affiliate generates cash flow now</div>
+      <div class="pillar-desc">
+        <ul class="bp-list" style="gap:6px;">
+          <li>Low risk · Zero capital</li>
+          <li>Earns while bigger models are built</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-num">02</div>
+      <div class="pillar-title">Reseller builds the supply engine</div>
+      <div class="pillar-desc">
+        <ul class="bp-list" style="gap:6px;">
+          <li>RC earns upfront on every credit purchase</li>
+          <li>Revenue floor before a single end-user sale</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-num">03</div>
+      <div class="pillar-title">Credit Exchange = infrastructure</div>
+      <div class="pillar-desc">
+        <ul class="bp-list" style="gap:6px;">
+          <li>Hardest to build · Hardest to displace</li>
+          <li>Highest long-term moat</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main><!-- /.deck-stage -->
+</div><!-- /.deck-viewport -->
+
+<!-- Progress bar & counter — outside the stage -->
+<div class="progress-bar" id="progressBar"></div>
+<div class="slide-counter" id="slideCounter">1 / 17</div>
+
+<!-- Edit hotzone -->
+<div class="edit-hotzone" id="editHotzone"></div>
+<button class="edit-toggle" id="editToggle" title="Edit mode (E)" style="position:fixed;top:16px;left:16px;z-index:10001;background:rgba(0,201,167,0.15);border:1px solid rgba(0,201,167,0.3);color:#00C9A7;padding:8px 14px;border-radius:8px;font-family:'Space Grotesk',sans-serif;font-size:13px;cursor:pointer;">✏️ Edit</button>
+
+<script>
+/* ============================================================
+   SLIDE PRESENTATION CONTROLLER
+   ============================================================ */
+class SlidePresentation {
+  constructor() {
+    this.slides = document.querySelectorAll('.slide');
+    this.total = this.slides.length;
+    this.current = 0;
+    this.stage = document.getElementById('deckStage');
+    this.progressBar = document.getElementById('progressBar');
+    this.counter = document.getElementById('slideCounter');
+    this.setupStageScale();
+    this.setupKeyboard();
+    this.setupTouch();
+    this.setupWheel();
+    this.showSlide(0);
+  }
+
+  setupStageScale() {
+    const scale = () => {
+      const f = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      const x = (window.innerWidth  - 1920 * f) / 2;
+      const y = (window.innerHeight - 1080 * f) / 2;
+      this.stage.style.transform = `translate(${x}px,${y}px) scale(${f})`;
+    };
+    scale();
+    window.addEventListener('resize', scale);
+  }
+
+  setupKeyboard() {
+    document.addEventListener('keydown', e => {
+      if (e.target.getAttribute('contenteditable')) return;
+      if (['ArrowRight','ArrowDown','Space',' ','PageDown'].includes(e.key)) { e.preventDefault(); this.next(); }
+      if (['ArrowLeft','ArrowUp','PageUp'].includes(e.key))                  { e.preventDefault(); this.prev(); }
+      if (e.key === 'Home') this.showSlide(0);
+      if (e.key === 'End')  this.showSlide(this.total - 1);
+    });
+  }
+
+  setupTouch() {
+    let sx = 0;
+    this.stage.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive:true });
+    this.stage.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 50) dx < 0 ? this.next() : this.prev();
+    });
+  }
+
+  setupWheel() {
+    let t = 0;
+    window.addEventListener('wheel', e => {
+      e.preventDefault();
+      const now = Date.now();
+      if (now - t < 600) return;
+      t = now;
+      e.deltaY > 0 ? this.next() : this.prev();
+    }, { passive: false });
+  }
+
+  next() { this.showSlide(Math.min(this.current + 1, this.total - 1)); }
+  prev() { this.showSlide(Math.max(this.current - 1, 0)); }
+
+  showSlide(n) {
+    this.slides[this.current].classList.remove('active','visible');
+    this.current = n;
+    const s = this.slides[n];
+    s.classList.add('active');
+    requestAnimationFrame(() => s.classList.add('visible'));
+    this.progressBar.style.width = ((n + 1) / this.total * 100) + '%';
+    this.counter.textContent = (n + 1) + ' / ' + this.total;
+  }
+}
+
+const deck = new SlidePresentation();
+
+/* ============================================================
+   INLINE EDITING — JS-based hover with 400ms grace period
+   ============================================================ */
+const editToggle = document.getElementById('editToggle');
+const editHotzone = document.getElementById('editHotzone');
+
+// Set hotzone size
+editHotzone.style.cssText = 'position:fixed;top:0;left:0;width:80px;height:80px;z-index:10000;';
+
+let hideTimeout = null;
+let editActive = false;
+
+function showEditBtn() { clearTimeout(hideTimeout); editToggle.style.opacity='1'; editToggle.style.pointerEvents='auto'; }
+function hideEditBtn() { hideTimeout = setTimeout(() => { if (!editActive) { editToggle.style.opacity='0'; editToggle.style.pointerEvents='none'; } }, 400); }
+
+editHotzone.addEventListener('mouseenter', showEditBtn);
+editHotzone.addEventListener('mouseleave', hideEditBtn);
+editToggle.addEventListener('mouseenter', showEditBtn);
+editToggle.addEventListener('mouseleave', hideEditBtn);
+
+editToggle.style.opacity = '0';
+editToggle.style.pointerEvents = 'none';
+editToggle.style.transition = 'opacity 0.3s ease';
+
+editToggle.addEventListener('click', toggleEdit);
+editHotzone.addEventListener('click', toggleEdit);
+document.addEventListener('keydown', e => {
+  if ((e.key==='e'||e.key==='E') && !e.target.getAttribute('contenteditable')) toggleEdit();
+});
+
+function toggleEdit() {
+  editActive = !editActive;
+  editToggle.textContent = editActive ? '✅ Done' : '✏️ Edit';
+  document.querySelectorAll('.slide h1,.slide h2,.slide p,.slide div').forEach(el => {
+    if (!el.children.length || el.classList.contains('step-content') || el.classList.contains('why-body') || el.classList.contains('partner-card')) return;
+    if (el.tagName === 'DIV' && el.children.length > 0) return;
+    el.contentEditable = editActive ? 'true' : 'false';
+    el.style.outline = editActive ? '1px dashed rgba(0,201,167,0.4)' : '';
+  });
+  // Target text nodes specifically
+  const textEls = document.querySelectorAll('.slide-title,.slide-eyebrow,.slide-subtitle,.slide-desc,.step-title,.step-desc,.why-title,.why-desc,.card-title,.card-desc,.swot-item,.section-title,.section-desc,.pillar-title,.pillar-desc,.compare-cell,.scenario-item,.partner-title,.partner-desc,.summary-td,.compare-insight,.swot-bottom-line,.revenue-callout,.step-callout,.cover-title,.cover-subtitle,.cover-eyebrow');
+  textEls.forEach(el => {
+    el.contentEditable = editActive ? 'true' : 'false';
+    el.style.outline = editActive ? '1px dashed rgba(0,201,167,0.4)' : 'none';
+  });
+}
+</script>
+</body>
+</html>
